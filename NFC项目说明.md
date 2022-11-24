@@ -76,6 +76,7 @@ nfc通用代码，见NfcBaseActivity
 ## 二、初始化
 
 ### 如果打开了nfc开关，则初始化nfc，指定你要通信的nfc卡支持的数据格式
+    也可以在manifest中制定，见https://www.jianshu.com/p/82d90c2f88b3，不过我感觉代码设置我感觉更直观
          
 
     protected void initNFC(){
@@ -98,9 +99,11 @@ nfc通用代码，见NfcBaseActivity
             throw new RuntimeException("fail", e);
         }
 
+        //使用过滤器对卡支持的数据协议进行制定，这里是IsoDep
         intentFiltersArray = new IntentFilter[]{techFilter};
 
         techListsArray = new String[][]{
+
                 new String[]{IsoDep.class.getName()}
 
         };
@@ -140,6 +143,7 @@ nfc通用代码，见NfcBaseActivity
             int timeout = isoDep.getTimeout();
 
             if (isoDep.isConnected()) {
+
               //读取数据
             }
 
