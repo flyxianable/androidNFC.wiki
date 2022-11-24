@@ -150,4 +150,22 @@ nfc通用代码，见NfcBaseActivity
         }
     }
 
+## 四、读取数据示例
+
+          if (isoDep.isConnected()) {
+
+                //读取数据，示例
+
+                //发送指令，并接收卡的返回值,cmd指令由卡厂家提供
+
+                String cmd = "00xxxxxxxxxxxxx";
+
+                byte[] cmd = NfcDataUtils.hexToByteArray(cmdSelectMoney);
+
+                byte[] respone1 = isoDep.transceive(cmd);
+
+                String selectMoneyResult = NfcDataUtils.bytesToHexString(respone1);
+
+            }
+
 
