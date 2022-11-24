@@ -75,7 +75,7 @@ nfc通用代码，见NfcBaseActivity
 
 ## 二、初始化
 
-### 如果打开了nfc开关，则初始化nfc，指定你要通信的nfc卡支持的数据格式**
+### 如果打开了nfc开关，则初始化nfc，指定你要通信的nfc卡支持的数据格式
          
 
     protected void initNFC(){
