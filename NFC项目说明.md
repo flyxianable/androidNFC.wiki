@@ -5,7 +5,7 @@ nfc通用代码，见NfcBaseActivity
 
 ## 一、ncf判断
 
-### 第一步：先判断手机是否支持nfc
+### 第1步：先判断手机是否支持nfc
 
     public static boolean isOpenNfc(Context context) {
         boolean bRet = false;
@@ -27,7 +27,7 @@ nfc通用代码，见NfcBaseActivity
     }
 
 
-### 第二步：如果手机支持nfc，再判断手机是否打开了nfc开关
+### 第2步：如果手机支持nfc，再判断手机是否打开了nfc开关
 
     public static boolean isSupportNfc(Context context){
 
@@ -47,7 +47,7 @@ nfc通用代码，见NfcBaseActivity
 
     }
 
-### 第三步：如果手机没有打开nfc开关，则跳转到nfc设置页面，让用户操作
+### 第3步：如果手机没有打开nfc开关，则跳转到nfc设置页面，让用户操作
 
     public static void goNfcSetPage(Activity activity, int requestCode){
 
@@ -56,7 +56,7 @@ nfc通用代码，见NfcBaseActivity
         activity.startActivityForResult(intent, requestCode);
     }
 
-### 第四步：如果用户在nfc设置页面进行了操作，并返回了app页面，则在返回时进行判断
+### 第4步：如果用户在nfc设置页面进行了操作，并返回了app页面，则在返回时进行判断
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -73,7 +73,9 @@ nfc通用代码，见NfcBaseActivity
         }
     }
 
-### 第五步：如果打开了nfc开关，则初始化nfc，指定你要通信的nfc卡支持的数据格式
+## 二、初始化
+
+### 如果打开了nfc开关，则初始化nfc，指定你要通信的nfc卡支持的数据格式**
          
 
     protected void initNFC(){
@@ -104,7 +106,9 @@ nfc通用代码，见NfcBaseActivity
         };
     }
 
-### 第六步：完成以上初始化操作，就可以贴卡了。在onNewIntent中拦截nfc卡数据
+## 三、贴卡，获取数据
+
+### 完成以上初始化操作，就可以贴卡了。在onNewIntent中拦截nfc卡数据
 
     @Override
 
@@ -130,6 +134,7 @@ nfc通用代码，见NfcBaseActivity
             isoDep.connect();
 
             //设置nfc连接超时时间
+
             isoDep.setTimeout(5000);
 
             int timeout = isoDep.getTimeout();
@@ -140,8 +145,8 @@ nfc通用代码，见NfcBaseActivity
 
 
         } catch (Exception ex) {
+
             ex.printStackTrace();
-            Log.v(TAG, "e =" + ex.toString());
         }
     }
 
