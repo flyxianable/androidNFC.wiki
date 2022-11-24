@@ -150,7 +150,7 @@ nfc通用代码，见NfcBaseActivity
         }
     }
 
-## 四、读取数据示例
+## 四、数据通信示例
 
           if (isoDep.isConnected()) {
 
